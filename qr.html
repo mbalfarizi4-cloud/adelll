@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QR Code ♡</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;gap:14px;padding:24px 16px;font-family:system-ui,sans-serif;background:#ffe9f0;color:#6b3a4c;text-align:center}
+input{width:100%;max-width:380px;padding:13px 16px;border:2px solid #f9c5d5;border-radius:99px;font-size:1rem;outline:0}
+button{border:0;border-radius:99px;padding:13px 26px;font-size:1rem;font-weight:700;color:#fff;background:#e8719a}
+canvas{max-width:100%;border-radius:20px;box-shadow:0 10px 28px #e8719a44}
+</style></head><body>
+<h2>QR Code untuk Adel ♡</h2>
+<p>Tempel link website yang sudah online (Netlify/Vercel), lalu tekan Buat.</p>
+<input id="u" type="url" placeholder="https://nama-kamu.netlify.app">
+<button id="mk">Buat QR Code</button>
+<canvas id="c" width="700" height="880" hidden></canvas>
+<button id="dl" hidden>Unduh PNG</button>
+<div id="tmp" hidden></div>
+<script>
+const $=id=>document.getElementById(id);
+$('mk').onclick=()=>{
+  const url=$('u').value.trim();
+  if(!/^https?:\/\//.test(url)){alert('Isi link lengkap yang diawali https://');return}
+  const t=$('tmp');t.innerHTML='';
+  new QRCode(t,{text:url,width:520,height:520,correctLevel:QRCode.CorrectLevel.H,colorDark:'#b8466f',colorLight:'#ffffff'});
+  setTimeout(()=>{
+    const src=t.querySelector('canvas'),c=$('c'),x=c.getContext('2d');
+    x.fillStyle='#f9c5d5';x.beginPath();x.roundRect(0,0,700,880,48);x.fill();
+    x.strokeStyle='#fff';x.lineWidth=6;x.setLineDash([14,12]);x.beginPath();x.roundRect(18,18,664,844,36);x.stroke();x.setLineDash([]);
+    x.fillStyle='#fff';x.beginPath();x.roundRect(70,110,560,560,32);x.fill();
+    x.drawImage(src,90,130,520,520);
+    x.textAlign='center';x.fillStyle='#e8719a';x.font='700 64px "Brush Script MT",cursive,serif';x.fillText('Scan Me, My Love ♡',350,760);
+    x.font='34px serif';x.fillStyle='#fff';x.fillText('🎀  🌸  💗  🌸  🎀',350,70);
+    x.font='600 26px sans-serif';x.fillStyle='#8a4a60';x.fillText('A little surprise for Adel',350,820);
+    c.hidden=false;$('dl').hidden=false;
+  },200);
+};
+$('dl').onclick=()=>{const a=document.createElement('a');a.download='scan-me-my-love.png';a.href=$('c').toDataURL('image/png');a.click()};
+</script></body></html>
